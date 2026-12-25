@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071226">
+  <title>圣诞快乐 · 2026</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1830'/%3E%3Cpath d='M32 10l4.8 13.2L50 28l-13.2 4.8L32 46l-4.8-13.2L14 28l13.2-4.8z' fill='%23ffe394'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="stage" class="stage" data-state="idle">
+    <!-- Deep winter night sky & distant silhouettes -->
+    <div class="sky-layer" aria-hidden="true">
+      <div class="moon-glow"></div>
+      <div class="stars" id="stars"></div>
+      <svg class="horizon-hills" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path d="M0,150 Q260,92 540,136 T1080,120 T1440,148 L1440,240 L0,240 Z" fill="rgba(19, 41, 74, 0.72)"/>
+        <path d="M0,178 Q360,128 740,164 T1440,162 L1440,240 L0,240 Z" fill="rgba(26, 54, 92, 0.65)"/>
+      </svg>
+    </div>
+
+    <!-- Main winter scene: lit Christmas tree, snowy ground, gift box -->
+    <div class="scene-layer">
+      <div class="tree-scene">
+        <div class="tree-ambient-glow" aria-hidden="true"></div>
+        <svg class="christmas-tree" viewBox="0 0 360 440" role="img" aria-label="雪夜里亮着暖黄彩灯的圣诞树">
+          <defs>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+              <stop offset="45%" stop-color="#ffd56b" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffd56b" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.95"/>
+              <stop offset="40%" stop-color="#ffcf6e" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffbf47" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="treeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#296150"/>
+              <stop offset="60%" stop-color="#194439"/>
+              <stop offset="100%" stop-color="#102e28"/>
+            </linearGradient>
+            <linearGradient id="treeMid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#245949"/>
+              <stop offset="65%" stop-color="#153b31"/>
+              <stop offset="100%" stop-color="#0d2823"/>
+            </linearGradient>
+            <linearGradient id="treeBase" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e4e40"/>
+              <stop offset="65%" stop-color="#12342b"/>
+              <stop offset="100%" stop-color="#0a211d"/>
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3c261d"/>
+              <stop offset="50%" stop-color="#57392b"/>
+              <stop offset="100%" stop-color="#2d1c15"/>
+            </linearGradient>
+            <linearGradient id="snowEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#eef5ff" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#c3d9f5" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Trunk -->
+          <rect x="160" y="346" width="40" height="58" rx="6" fill="url(#trunkGrad)"/>
+
+          <!-- Tier 4 (bottom) -->
+          <path d="M180 218 C130 264 76 312 36 364 C94 374 138 364 180 370 C222 364 266 374 324 364 C284 312 230 264 180 218 Z" fill="url(#treeBase)"/>
+          <path d="M40 361 C74 366 106 359 138 364 C104 353 76 348 56 346 Z" fill="url(#snowEdge)" opacity="0.65"/>
+          <path d="M320 361 C286 366 254 359 222 364 C256 353 284 348 304 346 Z" fill="url(#snowEdge)" opacity="0.65"/>
+
+          <!-- Tier 3 -->
+          <path d="M180 156 C138 198 92 246 58 294 C108 304 146 296 180 302 C214 296 252 304 302 294 C268 246 222 198 180 156 Z" fill="url(#treeMid)"/>
+          <path d="M63 291 C92 297 120 291 144 296 C118 286 92 281 76 280 Z" fill="url(#snowEdge)" opacity="0.72"/>
+          <path d="M297 291 C268 297 240 291 216 296 C242 286 268 281 284 280 Z" fill="url(#snowEdge)" opacity="0.72"/>
+
+          <!-- Tier 2 -->
+          <path d="M180 100 C148 138 112 180 86 224 C126 232 154 226 180 231 C206 226 234 232 274 224 C248 180 212 138 180 100 Z" fill="url(#treeTop)"/>
+          <path d="M91 221 C116 226 138 222 156 225 C134 216 114 213 102 212 Z" fill="url(#snowEdge)" opacity="0.76"/>
+          <path d="M269 221 C244 226 222 222 204 225 C226 216 246 213 258 212 Z" fill="url(#snowEdge)" opacity="0.76"/>
+
+          <!-- Tier 1 (top) -->
+          <path d="M180 50 C156 84 132 120 112 158 C142 165 162 160 180 164 C198 160 218 165 248 158 C228 120 204 84 180 50 Z" fill="url(#treeTop)"/>
+          <path d="M117 156 C136 160 154 157 168 159 C150 152 134 150 126 149 Z" fill="url(#snowEdge)" opacity="0.82"/>
+          <path d="M243 156 C224 160 206 157 192 159 C210 152 226 150 234 149 Z" fill="url(#snowEdge)" opacity="0.82"/>
+
+          <!-- Delicate golden garlands -->
+          <path d="M132 136 Q180 156 228 134" fill="none" stroke="#f7d58b" stroke-width="1.6" stroke-opacity="0.45"/>
+          <path d="M104 202 Q180 228 256 198" fill="none" stroke="#f7d58b" stroke-width="1.8" stroke-opacity="0.42"/>
+          <path d="M76 272 Q180 304 284 268" fill="none" stroke="#f7d58b" stroke-width="2" stroke-opacity="0.38"/>
+          <path d="M56 340 Q180 374 304 336" fill="none" stroke="#f7d58b" stroke-width="2" stroke-opacity="0.35"/>
+
+          <!-- Warm yellow fairy lights (gentle slow breathing, no rapid blink) -->
+          <g class="tree-lights">
+            <g class="fairy-light" style="--dur:4.6s; --delay:-0.4s;" transform="translate(158 112)">
+              <circle r="14" fill="url(#bulbHalo)"/><circle r="3.2" fill="#fff6d4"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.4s; --delay:-1.9s;" transform="translate(202 126)">
+              <circle r="13" fill="url(#bulbHalo)"/><circle r="3" fill="#ffe194"/>
+            </g>
+            <g class="fairy-light" style="--dur:4.9s; --delay:-3.1s;" transform="translate(178 148)">
+              <circle r="15" fill="url(#bulbHalo)"/><circle r="3.4" fill="#fff2c2"/>
+            </g>
+            <g class="fairy-light" style="--dur:6.1s; --delay:-0.8s;" transform="translate(132 184)">
+              <circle r="15" fill="url(#bulbHalo)"/><circle r="3.4" fill="#ffe599"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.0s; --delay:-2.5s;" transform="translate(184 198)">
+              <circle r="16" fill="url(#bulbHalo)"/><circle r="3.5" fill="#fff6d4"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.8s; --delay:-4.0s;" transform="translate(230 188)">
+              <circle r="14" fill="url(#bulbHalo)"/><circle r="3.2" fill="#ffd97d"/>
+            </g>
+            <g class="fairy-light" style="--dur:4.7s; --delay:-1.2s;" transform="translate(152 224)">
+              <circle r="13" fill="url(#bulbHalo)"/><circle r="3" fill="#fff0be"/>
+            </g>
+            <g class="fairy-light" style="--dur:6.3s; --delay:-2.9s;" transform="translate(214 226)">
+              <circle r="14" fill="url(#bulbHalo)"/><circle r="3.2" fill="#ffe499"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.2s; --delay:-0.5s;" transform="translate(106 264)">
+              <circle r="16" fill="url(#bulbHalo)"/><circle r="3.6" fill="#fff4c9"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.9s; --delay:-3.4s;" transform="translate(162 276)">
+              <circle r="17" fill="url(#bulbHalo)"/><circle r="3.8" fill="#ffe08a"/>
+            </g>
+            <g class="fairy-light" style="--dur:4.8s; --delay:-1.7s;" transform="translate(222 274)">
+              <circle r="16" fill="url(#bulbHalo)"/><circle r="3.6" fill="#fff6d4"/>
+            </g>
+            <g class="fairy-light" style="--dur:6.0s; --delay:-4.2s;" transform="translate(264 258)">
+              <circle r="15" fill="url(#bulbHalo)"/><circle r="3.3" fill="#ffd878"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.5s; --delay:-2.2s;" transform="translate(82 332)">
+              <circle r="16" fill="url(#bulbHalo)"/><circle r="3.6" fill="#ffe599"/>
+            </g>
+            <g class="fairy-light" style="--dur:4.5s; --delay:-0.9s;" transform="translate(136 344)">
+              <circle r="17" fill="url(#bulbHalo)"/><circle r="3.8" fill="#fff6d4"/>
+            </g>
+            <g class="fairy-light" style="--dur:6.2s; --delay:-3.7s;" transform="translate(194 348)">
+              <circle r="18" fill="url(#bulbHalo)"/><circle r="3.8" fill="#ffdf85"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.1s; --delay:-1.5s;" transform="translate(248 338)">
+              <circle r="16" fill="url(#bulbHalo)"/><circle r="3.5" fill="#fff3c6"/>
+            </g>
+            <g class="fairy-light" style="--dur:5.7s; --delay:-2.8s;" transform="translate(286 328)">
+              <circle r="15" fill="url(#bulbHalo)"/><circle r="3.3" fill="#ffe08a"/>
+            </g>
+          </g>
+
+          <!-- Topper star -->
+          <g class="tree-star" transform="translate(180 44)">
+            <circle r="34" fill="url(#starGlow)"/>
+            <path d="M0-18 L4.4-5.4 L17.6-5.2 L7.1 2.8 L11 15.6 L0 8 L-11 15.6 L-7.1 2.8 L-17.6-5.2 L-4.4-5.4 Z" fill="#fff4c4"/>
+            <path d="M0-13 L3.1-3.8 L12.5-3.6 L5 2 L7.8 11 L0 5.6 L-7.8 11 L-5 2 L-12.5-3.6 L-3.1-3.8 Z" fill="#ffd970"/>
+          </g>
+        </svg>
+
+        <!-- Snowy ground & warm tree light pool -->
+        <div class="snow-ground" aria-hidden="true">
+          <div class="tree-light-pool"></div>
+        </div>
+
+        <!-- Interactive Gift Box resting inside the warm tree light -->
+        <button id="gift-box" class="gift-box" type="button" aria-label="拆开圣诞树下的礼物">
+          <span class="gift-shadow" aria-hidden="true"></span>
+          <span class="gift-inner-glow" aria-hidden="true"></span>
+          <span class="gift-lid" aria-hidden="true">
+            <span class="gift-bow">
+              <svg viewBox="0 0 88 38" width="88" height="38" focusable="false">
+                <path d="M44 26 C34 6 12 4 14 20 C16 30 33 30 44 26 Z" fill="#f3d286" stroke="#c89742" stroke-width="1.3"/>
+                <path d="M44 26 C54 6 76 4 74 20 C72 30 55 30 44 26 Z" fill="#f7dd9c" stroke="#c89742" stroke-width="1.3"/>
+                <path d="M40 28 L26 36 M48 28 L62 36" stroke="#e4b960" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="44" cy="25" r="5.5" fill="#fae5ad" stroke="#c89742" stroke-width="1.3"/>
+              </svg>
+            </span>
+            <span class="gift-lid-box">
+              <span class="gift-lid-ribbon"></span>
+            </span>
+          </span>
+          <span class="gift-body" aria-hidden="true">
+            <span class="gift-ribbon-v"></span>
+            <span class="gift-ribbon-h"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Soft backdrop dim for reading state -->
+    <div class="dim-veil" aria-hidden="true"></div>
+
+    <!-- Snowfall layer: stays behind the letter paper during reading -->
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Folded letter & unfolded reading sheet -->
+    <div class="letter-stage">
+      <button id="folded-letter" class="folded-letter" type="button" aria-label="轻触展开信纸" tabindex="-1">
+        <span class="envelope-body" aria-hidden="true">
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal">
+            <svg viewBox="0 0 32 32" width="24" height="24" focusable="false">
+              <circle cx="16" cy="16" r="14" fill="#c94b58" stroke="#f0c975" stroke-width="1.4"/>
+              <path d="M16 7.5l2.1 5.6 5.9.2-4.7 3.6 1.7 5.7-5-3.4-5 3.4 1.7-5.7-4.7-3.6 5.9-.2z" fill="#fbe7ad"/>
+            </svg>
+          </span>
+        </span>
+        <span id="unfold-hint" class="unfold-hint">轻触展开</span>
+      </button>
+
+      <section id="letter-sheet" class="letter-sheet" role="dialog" aria-modal="true" aria-labelledby="letter-salutation" aria-hidden="true">
+        <div class="letter-paper">
+          <div class="letter-ornament" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="108" height="20" focusable="false">
+              <line x1="8" y1="11" x2="46" y2="11" stroke="#d5c29d" stroke-width="1"/>
+              <path d="M60 3l2.2 5.8L68 11l-5.8 2.2L60 19l-2.2-5.8L52 11l5.8-2.2z" fill="#cfa659"/>
+              <line x1="74" y1="11" x2="112" y2="11" stroke="#d5c29d" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <div id="letter-scroll" class="letter-scroll">
+            <p id="letter-salutation" class="letter-salutation"></p>
+            <div id="letter-body" class="letter-body"></div>
+            <footer class="letter-signoff">
+              <p id="letter-signature" class="letter-signature"></p>
+              <p id="letter-date" class="letter-date"></p>
+            </footer>
+          </div>
+
+          <div class="letter-actions">
+            <button id="close-letter" class="close-letter-btn" type="button">收起信纸</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Corner music control (muted by default) -->
+    <div class="music-control">
+      <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="开启圣诞音乐 Jingle Bells">
+        <span class="music-icon" aria-hidden="true">
+          <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V6l11-2v12"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="17" cy="16" r="3"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+          <span class="icon-bars">
+            <i></i><i></i><i></i>
+          </span>
+        </span>
+        <span id="music-status" class="music-status">音乐 · 关</span>
+      </button>
+      <div id="music-toast" class="music-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <audio id="bgm" loop preload="metadata"></audio>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
