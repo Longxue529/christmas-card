@@ -59,17 +59,8 @@ body {
   background: radial-gradient(circle, rgba(255, 246, 214, 0.36) 0%, rgba(212, 232, 255, 0.14) 42%, rgba(212, 232, 255, 0) 74%);
 }
 
-.moon-glow::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 24%;
-  height: 24%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 38% 38%, #fffdf2 0%, #f5e6bf 78%, rgba(245, 230, 191, 0.7) 100%);
-  box-shadow: 0 0 28px rgba(255, 244, 206, 0.55);
+.moon-glow path {
+  filter: drop-shadow(0 0 5px #fff3c88a);
 }
 
 .stars {
@@ -134,10 +125,11 @@ body {
 .christmas-tree {
   position: relative;
   z-index: 3;
-  height: clamp(295px, 57dvh, 535px);
+  height: min(69dvh, 114vw, 680px);
+  flex: none;
   width: auto;
-  max-width: 92vw;
-  margin-bottom: clamp(86px, 14.8dvh, 148px);
+  max-width: 96vw;
+  margin-bottom: max(14dvh, calc(var(--gift-w) * .87));
   overflow: visible;
   filter: drop-shadow(0 18px 30px rgba(4, 10, 24, 0.48));
   pointer-events: none;
@@ -165,10 +157,10 @@ body {
 
 .tree-light-pool {
   position: absolute;
-  top: clamp(4px, 2dvh, 20px);
+  bottom: calc(24px + 5.2dvh);
   left: 50%;
   width: clamp(250px, 60vw, 480px);
-  height: clamp(92px, 14.5dvh, 144px);
+  height: calc(var(--gift-w) * 1.34);
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(255, 228, 152, 0.62) 0%, rgba(255, 212, 124, 0.28) 46%, rgba(255, 212, 124, 0) 76%);
@@ -288,6 +280,14 @@ body {
   transform-origin: 18% 84%;
   filter: drop-shadow(0 5px 8px rgba(34, 10, 18, 0.28));
   transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.lid-contact {
+  transition: opacity .32s;
+}
+
+.stage:not([data-state="idle"]) .lid-contact {
+  opacity: 0;
 }
 
 .gift-bow-group {
@@ -741,7 +741,7 @@ body {
 }
 
 @keyframes light-breathe {
-  0%, 100% { opacity: 0.56; }
+  0%, 100% { opacity: 0.78; }
   50% { opacity: 1; }
 }
 
