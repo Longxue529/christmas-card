@@ -8,7 +8,7 @@
   --paper-edge: #e8dcc4;
   --ink-primary: #2e2925;
   --ink-secondary: #685c51;
-  --gift-w: clamp(82px, 14vmin, 108px);
+  --gift-w: clamp(104px, 16.5vmin, 136px);
 }
 
 *,
@@ -134,12 +134,12 @@ body {
 .christmas-tree {
   position: relative;
   z-index: 3;
-  height: clamp(275px, 55dvh, 510px);
+  height: clamp(295px, 57dvh, 535px);
   width: auto;
-  max-width: 88vw;
-  margin-bottom: clamp(78px, 14.5dvh, 140px);
+  max-width: 92vw;
+  margin-bottom: clamp(86px, 14.8dvh, 148px);
   overflow: visible;
-  filter: drop-shadow(0 16px 26px rgba(4, 10, 24, 0.45));
+  filter: drop-shadow(0 18px 30px rgba(4, 10, 24, 0.48));
   pointer-events: none;
 }
 
@@ -156,44 +156,58 @@ body {
   left: -8%;
   right: -8%;
   bottom: -24px;
-  height: clamp(148px, 24.5dvh, 245px);
+  height: clamp(152px, 25dvh, 252px);
   z-index: 2;
   border-radius: 52% 48% 0 0 / 38px 42px 0 0;
-  background: linear-gradient(180deg, #dce9fa 0%, #bfd3ee 42%, #97b2d6 100%);
-  box-shadow: inset 0 10px 26px rgba(255, 255, 255, 0.65), 0 -10px 32px rgba(10, 24, 52, 0.35);
+  background: linear-gradient(180deg, #e5f0fd 0%, #c6d9f2 40%, #9ab4d8 100%);
+  box-shadow: inset 0 12px 28px rgba(255, 255, 255, 0.72), 0 -10px 34px rgba(10, 24, 52, 0.36);
 }
 
 .tree-light-pool {
   position: absolute;
-  top: clamp(6px, 2.2dvh, 22px);
+  top: clamp(4px, 2dvh, 20px);
   left: 50%;
-  width: clamp(230px, 56vw, 440px);
-  height: clamp(82px, 13dvh, 128px);
+  width: clamp(250px, 60vw, 480px);
+  height: clamp(92px, 14.5dvh, 144px);
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255, 226, 150, 0.52) 0%, rgba(255, 210, 124, 0.24) 48%, rgba(255, 210, 124, 0) 76%);
+  background: radial-gradient(ellipse at center, rgba(255, 228, 152, 0.62) 0%, rgba(255, 212, 124, 0.28) 46%, rgba(255, 212, 124, 0) 76%);
   animation: warm-aura 6s ease-in-out infinite;
+}
+
+.snow-sparkles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 26% 24%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.4px 1.4px at 42% 46%, rgba(255, 248, 224, 0.75), transparent),
+    radial-gradient(1.8px 1.8px at 61% 32%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 74% 52%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.4px 1.4px at 34% 66%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 66% 70%, rgba(255, 250, 232, 0.72), transparent);
+  opacity: 0.78;
 }
 
 /* Gift box under the tree */
 .gift-box {
   position: absolute;
-  bottom: max(clamp(28px, 6.2dvh, 72px), calc(env(safe-area-inset-bottom, 0px) + 22px));
+  bottom: max(clamp(24px, 5.2dvh, 64px), calc(env(safe-area-inset-bottom, 0px) + 18px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 6;
   width: var(--gift-w);
-  height: calc(var(--gift-w) * 0.88);
+  height: calc(var(--gift-w) * 1.02);
   border: none;
   background: transparent;
   cursor: pointer;
   padding: 0;
   outline: none;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
 }
 
 .stage[data-state="idle"] .gift-box:hover {
-  transform: translateX(-50%) translateY(-3px) scale(1.03);
+  transform: translateX(-50%) translateY(-4px) scale(1.035);
+  filter: drop-shadow(0 0 14px rgba(255, 224, 144, 0.36));
 }
 
 .stage[data-state="idle"] .gift-box:active {
@@ -201,7 +215,7 @@ body {
 }
 
 .gift-box:focus-visible {
-  filter: drop-shadow(0 0 12px rgba(255, 232, 163, 0.9));
+  filter: drop-shadow(0 0 14px rgba(255, 232, 163, 0.92));
 }
 
 .stage:not([data-state="idle"]) .gift-box {
@@ -212,23 +226,23 @@ body {
 .gift-shadow {
   position: absolute;
   left: 50%;
-  bottom: -6px;
-  width: 112%;
-  height: 18px;
+  bottom: -4px;
+  width: 96%;
+  height: 20px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(35, 52, 82, 0.44) 0%, rgba(35, 52, 82, 0) 72%);
+  background: radial-gradient(ellipse at center, rgba(28, 44, 74, 0.48) 0%, rgba(28, 44, 74, 0.16) 52%, rgba(28, 44, 74, 0) 78%);
 }
 
 .gift-inner-glow {
   position: absolute;
   left: 50%;
-  bottom: 50%;
-  width: 115%;
-  height: 90%;
-  transform: translateX(-50%) scale(0.5);
+  bottom: 48%;
+  width: 118%;
+  height: 92%;
+  transform: translateX(-50%) scale(0.48);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 244, 198, 0.92) 0%, rgba(255, 212, 118, 0.48) 46%, rgba(255, 212, 118, 0) 76%);
+  background: radial-gradient(circle, rgba(255, 246, 206, 0.95) 0%, rgba(255, 214, 122, 0.5) 45%, rgba(255, 214, 122, 0) 76%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
@@ -236,97 +250,53 @@ body {
 
 .stage[data-state="opening"] .gift-inner-glow {
   opacity: 1;
-  transform: translateX(-50%) translateY(-18px) scale(1.35);
+  transform: translateX(-50%) translateY(-20px) scale(1.38);
 }
 
 .stage[data-state="letter_ready"] .gift-inner-glow {
-  opacity: 0.45;
-  transform: translateX(-50%) translateY(-10px) scale(1.05);
+  opacity: 0.48;
+  transform: translateX(-50%) translateY(-12px) scale(1.08);
 }
 
 .gift-body {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 0;
-  height: 68%;
-  border-radius: 6px 6px 8px 8px;
-  background: linear-gradient(155deg, #c94858 0%, #a53040 55%, #842230 100%);
-  box-shadow: inset 0 6px 10px rgba(255, 224, 178, 0.22), inset 0 -6px 12px rgba(55, 10, 18, 0.32), 0 8px 18px rgba(17, 30, 56, 0.28);
-  overflow: hidden;
-}
-
-.gift-ribbon-v {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 18%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #d7a64d 0%, #f6db96 50%, #cf9d44 100%);
-}
-
-.gift-ribbon-h {
-  position: absolute;
   left: 0;
   right: 0;
-  top: 46%;
-  height: 16%;
-  background: linear-gradient(180deg, #f3d285 0%, #d8a950 100%);
-  opacity: 0.92;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--gift-w) * 0.6);
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgba(17, 30, 56, 0.26));
+}
+
+.gift-body-svg,
+.gift-lid-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .gift-lid {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 61%;
-  height: 39%;
-  z-index: 3;
-  transform-origin: 18% 85%;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-}
-
-.gift-lid-box {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 62%;
-  border-radius: 6px;
-  background: linear-gradient(160deg, #d65464 0%, #b33848 65%, #932737 100%);
-  box-shadow: inset 0 2px 5px rgba(255, 232, 188, 0.38), 0 5px 10px rgba(34, 12, 20, 0.26);
-  overflow: hidden;
-}
-
-.gift-lid-ribbon {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 17%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #d7a64d 0%, #f8e2a6 50%, #cf9d44 100%);
-}
-
-.gift-bow {
-  position: absolute;
-  left: 50%;
-  bottom: 42%;
-  width: 78%;
-  transform: translateX(-50%);
-  transform-origin: 50% 82%;
-  filter: drop-shadow(0 3px 6px rgba(45, 22, 18, 0.24));
-}
-
-.gift-bow svg {
-  display: block;
+  bottom: calc(var(--gift-w) * 0.478);
   width: 100%;
-  height: auto;
+  height: calc(var(--gift-w) * 0.533);
+  z-index: 4;
+  transform-origin: 18% 84%;
+  filter: drop-shadow(0 5px 8px rgba(34, 10, 18, 0.28));
+  transition: transform 0.74s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
 }
 
-.stage[data-state="idle"] .gift-bow {
-  animation: ribbon-sway 3.6s ease-in-out infinite;
+.gift-bow-group {
+  transform-box: view-box;
+  transform-origin: 90px 52px;
+}
+
+.stage[data-state="idle"] .gift-bow-group {
+  animation: bow-gentle-sway 3.8s ease-in-out infinite;
 }
 
 .stage[data-state="opening"] .gift-lid,
@@ -785,10 +755,10 @@ body {
   50% { opacity: 1; }
 }
 
-@keyframes ribbon-sway {
-  0%, 100% { transform: translateX(-50%) rotate(0deg); }
-  25% { transform: translateX(-50%) rotate(-3.2deg); }
-  75% { transform: translateX(-50%) rotate(3.2deg); }
+@keyframes bow-gentle-sway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-2.8deg) scale(1.015); }
+  75% { transform: rotate(2.8deg) scale(1.015); }
 }
 
 @keyframes envelope-float {
@@ -832,8 +802,8 @@ body {
   }
 
   .gift-box {
-    --gift-w: clamp(68px, 13dvh, 84px);
-    bottom: 20px;
+    --gift-w: clamp(82px, 16dvh, 102px);
+    bottom: 18px;
   }
 }
 
